@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Мой сайт — Старт</title>
+  <meta name="description" content="Простой одностраничный шаблон сайта, готовый к деплою" />
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#ff5a5f;--muted:#9aa4b2}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#071022 0%,var(--bg) 100%);color:#e6eef6}
+    .container{max-width:980px;margin:40px auto;padding:24px}
+    header{display:flex;justify-content:space-between;align-items:center}
+    header h1{margin:0;font-size:20px;letter-spacing:0.6px}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
+    .hero{display:grid;grid-template-columns:1fr;gap:18px;align-items:center;margin-top:28px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:20px;border-radius:14px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .hero h2{margin:0;font-size:28px}
+    .buttons{margin-top:16px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-ghost{border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+    .feature{padding:14px;border-radius:10px;background:rgba(255,255,255,0.02)}
+    footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+    @media(min-width:760px){.hero{grid-template-columns:1fr 360px}}
+    form label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{min-height:110px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Мой сайт</h1>
+      <nav>
+        <a href="#about">О сайте</a>
+        <a href="#features">Фичи</a>
+        <a href="#contact">Контакт</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <h2>Быстрый старт — одностраничный сайт</h2>
+        <p style="color:var(--muted)">Шаблон готов к деплою на GitHub Pages, Netlify, Vercel или Firebase Hosting. Редактируй текст, ставь свои картинки и публикуй.</p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="#contact">Связаться</a>
+          <a class="btn btn-ghost" href="#features">Посмотреть фичи</a>
+        </div>
+
+        <div id="features" class="features">
+          <div class="feature">
+            <strong>Адаптивный дизайн</strong>
+            <div style="color:var(--muted);font-size:13px">Работает на телефонах и десктопах</div>
+          </div>
+          <div class="feature">
+            <strong>SSL и кастомный домен</strong>
+            <div style="color:var(--muted);font-size:13px">Поддерживается большинством хостов бесплатно</div>
+          </div>
+          <div class="feature">
+            <strong>Форма контакта</strong>
+            <div style="color:var(--muted);font-size:13px">Отправка через почту (mailto) или подключаемая серверная логика</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3 style="margin-top:0">Контактная форма</h3>
+        <!-- Простая форма. Для работы отправки добавьте backend или сервис форм (Formspree, Netlify Forms) -->
+        <form id="contact" onsubmit="handleSend(event)">
+          <label for="name">Имя</label>
+          <input id="name" name="name" placeholder="Ваше имя" required />
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          <label for="msg">Сообщение</label>
+          <textarea id="msg" name="message" placeholder="Коротко о том, что нужно"></textarea>
+          <div style="margin-top:12px">
+            <button class="btn btn-primary" type="submit">Отправить</button>
+          </div>
+          <div id="notice" style="margin-top:12px;color:var(--muted);font-size:13px"></div>
+        </form>
+      </aside>
+    </section>
+
+    <footer class="card" style="margin-top:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>© <strong>Мой сайт</strong> — сделано быстро</div>
+        <div style="color:var(--muted);font-size:13px">Готов к хостингу: GitHub Pages / Netlify / Vercel / Firebase</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function handleSend(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const msg = document.getElementById('msg').value;
+      const notice = document.getElementById('notice');
+      // Простая заглушка: предлагаем открыть почтовый клиент. Для реальной отправки подключите Formspree, Netlify Forms или API.
+      const subject = encodeURIComponent('Сообщение с сайта от ' + name);
+      const body = encodeURIComponent(msg + '\n\n' + 'Email: ' + email);
+      const mailto = 'mailto:your@email.ru?subject=' + subject + '&body=' + body;
+      notice.innerText = 'Открываем почтовый клиент...';
+      window.location.href = mailto;
+    }
+  </script>
+
+  <!--
+    Инструкции по деплою (быстро):
+    1) GitHub Pages: создайте репозиторий, положите этот index.html в корень и включите Pages (branch: main). Бесплатно для публичных реп.
+    2) Netlify: drag & drop или подключить репозиторий — автоматический деплой + бесплатный SSL. (Подходит для статических сайтов). 
+    3) Vercel: подключите репозиторий — быстрый деплой, отлично для Jamstack и фронтенд-фреймворков.
+    4) Firebase Hosting: `firebase init` + `firebase deploy` — быстрый CDN и бесплатный тариф для личных проектов.
+
+    Если хочешь — могу подготовить репозиторий, README, инструкции по деплою на выбранной платформе и настроить форму отправки через бесплатный сервис.
+  -->
+</body>
+</html>
